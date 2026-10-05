@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séances ciné</title>
+<meta name="description" content="Films à l'affiche et séances, filtrables par version, nationalité, genre, notes et labels.">
+<meta name="theme-color" content="#14213d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Séances">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <button id="cinemaBtn" class="cinema-btn" aria-haspopup="dialog">
+      <span class="cinema-name" id="cinemaName">Chargement…</span>
+      <span class="cinema-city" id="cinemaCity"></span>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="viewBtn" class="icon-btn" title="Changer de vue" aria-label="Changer de vue"></button>
+  </div>
+  <nav class="days" id="days" aria-label="Jour"></nav>
+  <div class="filters" id="filters" role="toolbar" aria-label="Filtres"></div>
+</header>
+
+<main id="main">
+  <p class="status" id="status">Chargement des séances…</p>
+  <div id="list"></div>
+</main>
+
+<footer class="foot" id="foot"></footer>
+
+<dialog id="sheet" class="sheet">
+  <form method="dialog" class="sheet-inner" id="sheetForm">
+    <div class="sheet-head">
+      <h2 id="sheetTitle"></h2>
+      <button class="icon-btn close" value="close" aria-label="Fermer">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-foot" id="sheetFoot"></div>
+  </form>
+</dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>

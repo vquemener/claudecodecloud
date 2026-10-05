@@ -1,0 +1,493 @@
+{
+ "_doc": "Liste des cinémas collectés. 'id' = identifiant Allociné (visible dans l'URL d'une salle : allocine.fr/seance/salle_gen_csalle=B9052.html). 'ugcId' = identifiant ugc.fr (permet d'avoir l'heure exacte de début du film, le label et la note UGC). 'adsMinutes' = durée estimée des pubs/bandes-annonces quand l'heure exacte n'est pas connue.",
+ "default": "B9052",
+ "days": 7,
+ "adsMinutes": {
+  "UGC": 18,
+  "Pathé": 20,
+  "MK2": 10,
+  "Indépendant": 10
+ },
+ "cinemas": [
+  {
+   "id": "B0009",
+   "name": "UGC Majestic",
+   "city": "Meaux",
+   "chain": "UGC",
+   "ugcId": 39
+  },
+  {
+   "id": "B0016",
+   "name": "UGC Ciné Cité Cergy",
+   "city": "Cergy",
+   "chain": "UGC",
+   "ugcId": 16
+  },
+  {
+   "id": "B0038",
+   "name": "UGC C2L Saint-Germain",
+   "city": "Saint-Germain-en-Laye",
+   "chain": "UGC",
+   "ugcId": 48
+  },
+  {
+   "id": "B0040",
+   "name": "Cin'Hoche",
+   "city": "Sartrouville",
+   "chain": "UGC",
+   "ugcId": 49
+  },
+  {
+   "id": "B0042",
+   "name": "UGC Ciné Cité Vélizy",
+   "city": "Vélizy-Villacoublay",
+   "chain": "UGC",
+   "ugcId": 43
+  },
+  {
+   "id": "B0044",
+   "name": "UGC Roxane",
+   "city": "Versailles",
+   "chain": "UGC",
+   "ugcId": 40
+  },
+  {
+   "id": "B0045",
+   "name": "UGC Cyrano",
+   "city": "Versailles",
+   "chain": "UGC",
+   "ugcId": 41
+  },
+  {
+   "id": "B0052",
+   "name": "UGC C2L Poissy",
+   "city": "Poissy",
+   "chain": "UGC",
+   "ugcId": 54
+  },
+  {
+   "id": "B0060",
+   "name": "Central Cinema",
+   "city": "Gif-sur-Yvette",
+   "chain": "UGC",
+   "ugcId": 47
+  },
+  {
+   "id": "B0114",
+   "name": "UGC Ciné Cité Noisy-le-Grand",
+   "city": "Noisy-le-Grand",
+   "chain": "UGC",
+   "ugcId": 19
+  },
+  {
+   "id": "B0132",
+   "name": "UGC Ciné Cité Créteil",
+   "city": "Créteil",
+   "chain": "UGC",
+   "ugcId": 21
+  },
+  {
+   "id": "B0159",
+   "name": "UGC Enghien Le Français",
+   "city": "Enghien-les-Bains",
+   "chain": "UGC",
+   "ugcId": 17
+  },
+  {
+   "id": "B0199",
+   "name": "UGC Ciné Cité Rosny",
+   "city": "Rosny-sous-Bois",
+   "chain": "UGC",
+   "ugcId": 18
+  },
+  {
+   "id": "B2619",
+   "name": "UGC Ciné Cité La Défense",
+   "city": "Puteaux",
+   "chain": "UGC",
+   "ugcId": 20
+  },
+  {
+   "id": "B9052",
+   "name": "UGC Ciné Cité SQY Ouest",
+   "city": "Montigny-le-Bretonneux",
+   "chain": "UGC",
+   "ugcId": 6
+  },
+  {
+   "id": "C0026",
+   "name": "UGC Ciné Cité Bercy",
+   "city": "Paris",
+   "chain": "UGC",
+   "ugcId": 12
+  },
+  {
+   "id": "C0102",
+   "name": "UGC Danton",
+   "city": "Paris",
+   "chain": "UGC",
+   "ugcId": 4
+  },
+  {
+   "id": "C0103",
+   "name": "UGC Montparnasse",
+   "city": "Paris",
+   "chain": "UGC",
+   "ugcId": 14
+  },
+  {
+   "id": "C0104",
+   "name": "UGC Odéon",
+   "city": "Paris",
+   "chain": "UGC",
+   "ugcId": 13
+  },
+  {
+   "id": "C0105",
+   "name": "UGC Rotonde",
+   "city": "Paris",
+   "chain": "UGC",
+   "ugcId": 15
+  },
+  {
+   "id": "C0126",
+   "name": "UGC Opéra",
+   "city": "Paris",
+   "chain": "UGC",
+   "ugcId": 9
+  },
+  {
+   "id": "C0146",
+   "name": "UGC Lyon Bastille",
+   "city": "Paris",
+   "chain": "UGC",
+   "ugcId": 11
+  },
+  {
+   "id": "C0150",
+   "name": "UGC Gobelins",
+   "city": "Paris",
+   "chain": "UGC",
+   "ugcId": 5
+  },
+  {
+   "id": "C0159",
+   "name": "UGC Ciné Cité Les Halles",
+   "city": "Paris",
+   "chain": "UGC",
+   "ugcId": 10
+  },
+  {
+   "id": "C0175",
+   "name": "UGC Ciné Cité Maillot",
+   "city": "Paris",
+   "chain": "UGC",
+   "ugcId": 7
+  },
+  {
+   "id": "P0005",
+   "name": "UGC Astoria",
+   "city": "Lyon",
+   "chain": "UGC",
+   "ugcId": 33
+  },
+  {
+   "id": "P0022",
+   "name": "Le Métropole",
+   "city": "Lille",
+   "chain": "UGC",
+   "ugcId": 45
+  },
+  {
+   "id": "P0036",
+   "name": "UGC Ciné Cité Lyon Part-Dieu",
+   "city": "Lyon",
+   "chain": "UGC",
+   "ugcId": 58
+  },
+  {
+   "id": "P0047",
+   "name": "Majestic Lille",
+   "city": "Lille",
+   "chain": "UGC",
+   "ugcId": 46
+  },
+  {
+   "id": "P0086",
+   "name": "UGC Ciné Cité Lille",
+   "city": "Lille",
+   "chain": "UGC",
+   "ugcId": 25
+  },
+  {
+   "id": "P0087",
+   "name": "UGC Ciné Cité Bordeaux",
+   "city": "Bordeaux",
+   "chain": "UGC",
+   "ugcId": 1
+  },
+  {
+   "id": "P0090",
+   "name": "UGC Nancy Saint Jean",
+   "city": "Nancy",
+   "chain": "UGC",
+   "ugcId": 28
+  },
+  {
+   "id": "P0425",
+   "name": "UGC Talence",
+   "city": "Talence",
+   "chain": "UGC",
+   "ugcId": 42
+  },
+  {
+   "id": "P0666",
+   "name": "UGC Ciné Cité Atlantis - Nantes",
+   "city": "Saint-Herblain",
+   "chain": "UGC",
+   "ugcId": 31
+  },
+  {
+   "id": "P0671",
+   "name": "UGC Ciné Cité Internationale",
+   "city": "Lyon",
+   "chain": "UGC",
+   "ugcId": 32
+  },
+  {
+   "id": "P0683",
+   "name": "UGC Ciné Cité Ludres",
+   "city": "Ludres",
+   "chain": "UGC",
+   "ugcId": 29
+  },
+  {
+   "id": "P0728",
+   "name": "UGC Ciné Cité Mondeville",
+   "city": "Mondeville",
+   "chain": "UGC",
+   "ugcId": 27
+  },
+  {
+   "id": "P0963",
+   "name": "UGC Ciné Cité Strasbourg Etoile",
+   "city": "Strasbourg",
+   "chain": "UGC",
+   "ugcId": 30
+  },
+  {
+   "id": "W3140",
+   "name": "UGC Montaudran",
+   "city": "Toulouse",
+   "chain": "UGC",
+   "ugcId": 56
+  },
+  {
+   "id": "W3330",
+   "name": "UGC Ciné Cité Bassins à flot",
+   "city": "Bordeaux",
+   "chain": "UGC",
+   "ugcId": 57
+  },
+  {
+   "id": "W5920",
+   "name": "Les Écrans",
+   "city": "Tourcoing",
+   "chain": "UGC",
+   "ugcId": 52
+  },
+  {
+   "id": "W5965",
+   "name": "UGC Ciné Cité Villeneuve d'Ascq",
+   "city": "Villeneuve-d'Ascq",
+   "chain": "UGC",
+   "ugcId": 24
+  },
+  {
+   "id": "W6902",
+   "name": "UGC Ciné Cité Confluence",
+   "city": "Lyon",
+   "chain": "UGC",
+   "ugcId": 36
+  },
+  {
+   "id": "W7509",
+   "name": "UGC Ciné Cité Paris 19",
+   "city": "Paris",
+   "chain": "UGC",
+   "ugcId": 37
+  },
+  {
+   "id": "W7815",
+   "name": "UGC Ciné Cité Parly",
+   "city": "Le Chesnay",
+   "chain": "UGC",
+   "ugcId": 44
+  },
+  {
+   "id": "W7837",
+   "name": "UGC Plaisir",
+   "city": "Plaisir",
+   "chain": "UGC",
+   "ugcId": 55
+  },
+  {
+   "id": "W9213",
+   "name": "UGC Issy-les-Moulineaux",
+   "city": "Issy-les-Moulineaux",
+   "chain": "UGC",
+   "ugcId": 59
+  },
+  {
+   "id": "W9360",
+   "name": "UGC Ciné Cité O'Parinor",
+   "city": "Aulnay-sous-Bois",
+   "chain": "UGC",
+   "ugcId": 38
+  },
+  {
+   "id": "C0003",
+   "name": "MK2 Quai de Seine",
+   "city": "Paris",
+   "chain": "MK2"
+  },
+  {
+   "id": "C0040",
+   "name": "MK2 Bastille (côté Fg St Antoine)",
+   "city": "Paris",
+   "chain": "MK2"
+  },
+  {
+   "id": "C0050",
+   "name": "MK2 Beaubourg",
+   "city": "Paris",
+   "chain": "MK2"
+  },
+  {
+   "id": "C0092",
+   "name": "MK2 Odéon (Côté St Michel)",
+   "city": "Paris",
+   "chain": "MK2"
+  },
+  {
+   "id": "C0097",
+   "name": "MK2 Odéon (Côté St Germain)",
+   "city": "Paris",
+   "chain": "MK2"
+  },
+  {
+   "id": "C0099",
+   "name": "MK2 Parnasse",
+   "city": "Paris",
+   "chain": "MK2"
+  },
+  {
+   "id": "C0127",
+   "name": "mk2 Biblothèque x Centre Pompidou",
+   "city": "Paris",
+   "chain": "MK2"
+  },
+  {
+   "id": "C0140",
+   "name": "MK2 Bastille (côté Beaumarchais)",
+   "city": "Paris",
+   "chain": "MK2"
+  },
+  {
+   "id": "C0144",
+   "name": "MK2 Nation",
+   "city": "Paris",
+   "chain": "MK2"
+  },
+  {
+   "id": "C0192",
+   "name": "MK2 Gambetta",
+   "city": "Paris",
+   "chain": "MK2"
+  },
+  {
+   "id": "C1621",
+   "name": "MK2 Quai de Loire",
+   "city": "Paris",
+   "chain": "MK2"
+  },
+  {
+   "id": "C2954",
+   "name": "MK2 Bibliothèque",
+   "city": "Paris",
+   "chain": "MK2"
+  },
+  {
+   "id": "W7508",
+   "name": "MK2 Grand Palais",
+   "city": "Paris",
+   "chain": "MK2"
+  },
+  {
+   "id": "B0007",
+   "name": "Ciné 7",
+   "city": "Élancourt",
+   "chain": "Indépendant"
+  },
+  {
+   "id": "B0041",
+   "name": "Cinéma Omar Sy – Grenier à Sel",
+   "city": "Trappes",
+   "chain": "Indépendant"
+  },
+  {
+   "id": "B0031",
+   "name": "Salle Jacques-Brel",
+   "city": "Montigny-le-Bretonneux",
+   "chain": "Indépendant"
+  },
+  {
+   "id": "B0024",
+   "name": "Espace Philippe Noiret",
+   "city": "Les Clayes-sous-Bois",
+   "chain": "Indépendant"
+  },
+  {
+   "id": "B0037",
+   "name": "Cinéma Les Yeux d'Elsa",
+   "city": "Saint-Cyr-l'École",
+   "chain": "Indépendant"
+  },
+  {
+   "id": "W7839",
+   "name": "Cinéma de la Grange",
+   "city": "Bois-d'Arcy",
+   "chain": "Indépendant"
+  },
+  {
+   "id": "W7812",
+   "name": "La Lanterne Cinéparadis",
+   "city": "Rambouillet",
+   "chain": "Indépendant"
+  },
+  {
+   "id": "B0020",
+   "name": "Montfort Cinéma",
+   "city": "Montfort-l'Amaury",
+   "chain": "Indépendant"
+  },
+  {
+   "id": "B0215",
+   "name": "Cinémassy",
+   "city": "Massy",
+   "chain": "Indépendant"
+  },
+  {
+   "id": "P9130",
+   "name": "Pathé Massy",
+   "city": "Massy",
+   "chain": "Pathé"
+  },
+  {
+   "id": "B0065",
+   "name": "Cinéma Jacques Tati",
+   "city": "Orsay",
+   "chain": "Indépendant"
+  }
+ ]
+}

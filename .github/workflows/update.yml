@@ -1,0 +1,76 @@
+name: Mise à jour des séances
+
+on:
+  schedule:
+    # Heures UTC : ~6h, 11h, 16h et 19h à Paris (heure d'été ; une heure plus tôt en hiver)
+    - cron: "7 4 * * *"
+    - cron: "7 9 * * *"
+    - cron: "7 14 * * *"
+    - cron: "7 17 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "site/**"
+      - "scraper/**"
+      - ".github/workflows/update.yml"
+
+permissions:
+  contents: write   # pour le commit mensuel anti-désactivation
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restaurer le cache des notes externes
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: external-${{ github.run_id }}
+          restore-keys: external-
+
+      - name: Collecter les séances
+        env:
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+        run: python3 scraper/scrape.py
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      # GitHub désactive les tâches planifiées d'un dépôt public sans activité depuis 60 jours :
+      # un petit commit mensuel l'en empêche.
+      - name: Maintenir le dépôt actif
+        if: github.event_name == 'schedule' && github.ref_name == github.event.repository.default_branch
+        run: |
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt $(( 40 * 86400 )) ]; then
+            date -u +%FT%TZ > .github/keepalive
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/keepalive
+            git commit -m "Maintien de l'activité du dépôt"
+            git push
+          fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
