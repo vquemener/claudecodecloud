@@ -42,11 +42,37 @@ def log(*a):
         print(*a, file=sys.stderr, flush=True)
 
 
-def fetch(url, *, accept="*/*", retries=3, timeout=60, data=None, headers=None):
+# Délai minimal entre deux requêtes vers un même site (Allociné limite le débit : erreurs 429)
+MIN_INTERVAL = {"www.allocine.fr": 0.4, "www.ugc.fr": 0.15}
+_next_slot = {}
+_slot_lock = threading.Lock()
+
+
+def _wait_turn(host):
+    gap = MIN_INTERVAL.get(host)
+    if not gap:
+        return
+    with _slot_lock:
+        now = time.monotonic()
+        slot = max(now, _next_slot.get(host, 0.0))
+        _next_slot[host] = slot + gap
+    if slot > now:
+        time.sleep(slot - now)
+
+
+def _pause(host, seconds):
+    """Retarde toutes les requêtes suivantes vers ce site (après un 429)."""
+    with _slot_lock:
+        _next_slot[host] = max(_next_slot.get(host, 0.0), time.monotonic() + seconds)
+
+
+def fetch(url, *, accept="*/*", retries=5, timeout=60, data=None, headers=None):
     h = {"User-Agent": UA, "Accept": accept, "Accept-Encoding": "gzip", "Accept-Language": "fr-FR,fr;q=0.9"}
     h.update(headers or {})
+    host = urllib.parse.urlsplit(url).hostname
     last = None
     for attempt in range(retries):
+        _wait_turn(host)
         try:
             req = urllib.request.Request(url, headers=h, data=data)
             with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -58,9 +84,17 @@ def fetch(url, *, accept="*/*", retries=3, timeout=60, data=None, headers=None):
             last = e
             if e.code in (400, 401, 403, 404):
                 break
+            if e.code in (429, 503):
+                try:
+                    wait = float(e.headers.get("Retry-After") or 0)
+                except ValueError:
+                    wait = 0
+                wait = max(wait, 15 * (attempt + 1))
+                _pause(host, wait)
+                continue
         except Exception as e:  # réseau, timeout...
             last = e
-        time.sleep(1.5 * (attempt + 1))
+        time.sleep(2 * (attempt + 1))
     raise RuntimeError(f"échec {url}: {last}")
 
 
@@ -145,9 +179,6 @@ def is_french_language(movie):
     return "France" in (movie.get("countries") or [])
 
 
-VERSION_LABEL = {"original": "VO", "original_st": "VOST", "original_sme": "VOST-SME", "multiple": "VF", "local": "VF", "dubbed": "VF"}
-
-
 def allocine_showtimes(theater, day):
     """Retourne (films, séances) Allociné pour un cinéma et un jour donnés."""
     movies, shows = {}, []
@@ -177,7 +208,7 @@ def allocine_showtimes(theater, day):
                     fmt = []
                     for e in s.get("experience") or []:
                         if e not in ("PLF",):
-                            fmt.append(e.replace("_", " ").title().replace("Imax", "IMAX").replace("Dolby Cinema", "Dolby Cinema").replace("4Dx", "4DX").replace("Screenx", "ScreenX"))
+                            fmt.append(e.replace("_", " ").title().replace("Imax", "IMAX").replace("4Dx", "4DX").replace("Screenx", "ScreenX"))
                     if any(t.lower() == "format.projection.3d" for t in tags):
                         fmt.append("3D")
                     ugc_id, booking = None, None
@@ -375,7 +406,9 @@ def main():
     ap.add_argument("--days", type=int)
     ap.add_argument("--only", help="liste d'identifiants Allociné séparés par des virgules")
     ap.add_argument("--no-external", action="store_true", help="ne pas interroger Wikidata/IMDb/OMDb")
-    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--previous", help="URL des données publiées précédemment (…/data), "
+                    "réutilisées pour les cinémas/jours dont la collecte a échoué")
     args = ap.parse_args()
 
     cfg = json.load(open(args.config))
@@ -393,12 +426,14 @@ def main():
     lock = threading.Lock()
     result = {c["id"]: {} for c in cinemas}
     errors = []
+    failed = set()
 
     def job(cin, day):
         try:
             mv, shows = allocine_showtimes(cin["id"], day)
         except Exception as e:
             errors.append(f"allocine {cin['id']} {day}: {e}")
+            failed.add((cin["id"], day))
             mv, shows = {}, []
         uf, us = {}, []
         if cin.get("ugcId"):
@@ -494,6 +529,35 @@ def main():
     log(f"collecte terminée en {time.time() - t0:.0f}s, {len(movies)} films, {len(errors)} erreurs")
     for e in errors[:30]:
         log("  !", e)
+
+    # Échecs Allociné : on reprend les séances publiées lors de la collecte précédente
+    if failed and args.previous:
+        base = args.previous.rstrip("/")
+        try:
+            prev_movies = fetch_json(f"{base}/movies.json")
+        except Exception as e:
+            log("données précédentes indisponibles :", e)
+            prev_movies = None
+        reused = 0
+        prev_cache = {}
+        for cid, day in sorted(failed):
+            if prev_movies is None:
+                break
+            if cid not in prev_cache:
+                try:
+                    prev_cache[cid] = fetch_json(f"{base}/showtimes/{cid}.json").get("days", {})
+                except Exception:
+                    prev_cache[cid] = {}
+            lst = prev_cache[cid].get(day)
+            if not lst:
+                continue
+            lst = [r for r in lst if r["m"] in movies or r["m"] in prev_movies]
+            for r in lst:
+                if r["m"] not in movies:
+                    movies[r["m"]] = prev_movies[r["m"]]
+            result[cid][day] = lst
+            reused += 1
+        log(f"{reused}/{len(failed)} cinéma-jours en échec repris des données précédentes")
 
     # Fusion UGC -> films
     for mid, f in ugc_films.items():

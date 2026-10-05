@@ -44,7 +44,7 @@ jobs:
       - name: Collecter les séances
         env:
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
-        run: python3 scraper/scrape.py
+        run: python3 scraper/scrape.py --previous "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data"
 
       - uses: actions/upload-pages-artifact@v3
         with:
